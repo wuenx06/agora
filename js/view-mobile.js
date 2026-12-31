@@ -1,7 +1,7 @@
 /**
  * AGORA Demlik - "/" Mobil QR Deneyimi (Sinematik Çay Atölyesi Sürümü)
- * - Açılışta temanın özgün hero görseli (hero-day.webp / hero-evening.webp), 07 Kavşak seçili ve Başla görünür.
- * - 07 Kavşak / 13 Günü Kapat / 10 Masa Dağılmasın (ve 08 Mor Yuzu) geçişlerinde DOM yıkımı olmadan yumuşak cross-fade.
+ * - Açılışta temanın özgün hero görseli (hero-day.webp / hero-evening.webp), 07 Triva seçili ve Başla görünür.
+ * - 07 Triva / 13 Noctis / 10 Lima (ve 08 Yuzora) geçişlerinde DOM yıkımı olmadan yumuşak cross-fade.
  * - Diğer sekmeler (Kendi Demin, Kütüphane, Kod) hero'suz, çerçevesiz, ferah editoryal düzende.
  */
 
@@ -21,8 +21,8 @@ import {
   resetDiscoveredCountries,
   saveCustomBlendMeta,
   formatMinutesTr
-} from "./store.js";
-import { renderPassportMapHTML } from "./passport-widget.js";
+} from "./store.js?v=3";
+import { renderPassportMapHTML } from "./passport-widget.js?v=3";
 
 const VISUAL_BY_CODE = {
   "01": "./assets/visuals/01.webp",
@@ -143,7 +143,7 @@ function preloadVitrinVisuals() {
 export function createMobileController(rootEl, appApi) {
   const state = {
     tab: "kapilar", // "kapilar" | "kendi-demin" | "kutuphane" | "kod-gir"
-    featuredCode: "07", // Açılışta 07 Kavşak seçili
+    featuredCode: "07", // Açılışta 07 Triva seçili
     heroUsesBlendVisual: false, // Açılışta temanın kendi hero fotoğrafı görünür
     activeHeroLayer: "a",
     currentHeroSrc: "",

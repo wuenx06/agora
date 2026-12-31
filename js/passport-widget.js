@@ -3,7 +3,7 @@
  * Gündüz ve 16.00+ Akşam modlarında aktif harman ülkelerini ve keşfedilmiş pasaport ülkelerini gösterir.
  */
 
-import { CONFIG, TEAS, COUNTRIES_BY_CODE } from "./store.js";
+import { CONFIG, TEAS, COUNTRIES_BY_CODE } from "./store.js?v=3";
 
 const ORIGIN_COORDS = [
   { code: "EC", px: 154, py: 194, bx: 100, by: 185 },

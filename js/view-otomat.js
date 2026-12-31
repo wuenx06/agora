@@ -13,7 +13,7 @@ import {
   BLENDS_BY_CODE,
   resolveCode,
   formatMinutesTr
-} from "./store.js";
+} from "./store.js?v=3";
 
 const WAIT_10_15_MS = 1900;
 const WAIT_PARTIAL_2_MS = 3000;
@@ -600,9 +600,9 @@ export function createOtomatController(rootEl, appApi) {
           <div class="console-shortcuts">
             <div class="mono" style="font-size:0.66rem;color:var(--text-muted);">KLAVYE 0-9 ÇALIŞIR · HIZLI TESTLER:</div>
             <div class="preset-jump-grid">
-              <button type="button" class="text-link" data-sim-digits="07">07 Kavşak</button>
-              <button type="button" class="text-link" data-sim-digits="13">13 Günü Kapat</button>
-              <button type="button" class="text-link" data-sim-digits="10">10 Masa</button>
+              <button type="button" class="text-link" data-sim-digits="07">07 Triva</button>
+              <button type="button" class="text-link" data-sim-digits="13">13 Noctis</button>
+              <button type="button" class="text-link" data-sim-digits="10">10 Lima</button>
               <button type="button" class="text-link" data-sim-digits="142">142 Özel</button>
               <button type="button" class="text-link" data-sim-digits="536">536 Üçlü</button>
               <button type="button" class="text-link" data-sim-digits="100" style="color:var(--text-muted);">100 Hata</button>

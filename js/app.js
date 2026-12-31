@@ -3,9 +3,9 @@
  * GitHub Pages alt klasör (/<depo>/) ve kök dizin (/) dağıtımlarıyla tam uyumludur.
  */
 
-import { CONFIG, isNaturalEveningHour } from "./store.js";
-import { createMobileController } from "./view-mobile.js?v=2";
-import { createOtomatController } from "./view-otomat.js?v=2";
+import { CONFIG, isNaturalEveningHour } from "./store.js?v=3";
+import { createMobileController } from "./view-mobile.js?v=3";
+import { createOtomatController } from "./view-otomat.js?v=3";
 
 const BASE_PATH = new URL("..", import.meta.url).pathname.replace(/\/?$/, "/");
 const BASE_PREFIX = BASE_PATH === "/" ? "" : BASE_PATH.slice(0, -1);
