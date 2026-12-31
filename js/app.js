@@ -1,28 +1,36 @@
 /**
- * AGORA Demlik & Demlik Nokta - Ana Yönlendirici ve Saat 16.00+ Tema Denetleyicisi
+ * AGORA Demlik & Demlik Nokta - Ana Yönlendirici ve Oturum Boyu Kalıcı 16.00+ Tema Yöneticisi
  * GitHub Pages alt klasör (/<depo>/) ve kök dizin (/) dağıtımlarıyla tam uyumludur.
- * Desteklenen tüm giriş biçimleri:
- * - "./" veya "#/"                    -> Mobil QR Deneyimi
- * - "./01" .. "./15", "./101" .. "./999" -> Doğrudan ilgili harmanın Dem Kartı
- * - "#/dem/07", "#07", "?k=07"        -> Doğrudan ilgili harmanın Dem Kartı
- * - "#/otomat", "./otomat"            -> 26,4 x 54,8 mm Makine Ekranı (isteğe bağlı ?kod=07 ile)
  */
 
 import { CONFIG, isNaturalEveningHour } from "./store.js";
-import { createMobileController } from "./view-mobile.js";
-import { createOtomatController } from "./view-otomat.js";
+import { createMobileController } from "./view-mobile.js?v=2";
+import { createOtomatController } from "./view-otomat.js?v=2";
 
-// app.js her zaman <base>/js/app.js konumundan yüklendiği için ".." depo kök yolunu ("/" veya "/agora/") verir
 const BASE_PATH = new URL("..", import.meta.url).pathname.replace(/\/?$/, "/");
 const BASE_PREFIX = BASE_PATH === "/" ? "" : BASE_PATH.slice(0, -1);
+const THEME_SESSION_KEY = "agora_theme_session_v1";
 
+const siteShell = document.getElementById("site-shell");
 const rootEl = document.getElementById("app-root");
 const btnEveningToggle = document.getElementById("btn-evening-toggle");
 const eveningLabelEl = document.getElementById("evening-toggle-label");
 const btnRouteSwitch = document.getElementById("btn-route-switch");
+const bottomNav = document.getElementById("bottom-nav");
 const metaThemeColor = document.getElementById("meta-theme-color");
 
-let eveningActive = isNaturalEveningHour();
+function readInitialEveningState() {
+  try {
+    const saved = sessionStorage.getItem(THEME_SESSION_KEY);
+    if (saved === "evening") return true;
+    if (saved === "day") return false;
+  } catch {
+    // sessionStorage erişilemiyorsa saat kuralına düş
+  }
+  return isNaturalEveningHour();
+}
+
+let eveningActive = readInitialEveningState();
 let currentViewName = null;
 
 function applyThemeToDOM() {
@@ -35,7 +43,7 @@ function applyThemeToDOM() {
     btnEveningToggle.setAttribute("aria-pressed", String(eveningActive));
   }
   if (eveningLabelEl) {
-    eveningLabelEl.textContent = eveningActive ? "16.00+ Açık" : CONFIG.evening_mode.override_label;
+    eveningLabelEl.textContent = eveningActive ? "16.00+" : "Gündüz";
   }
 }
 
@@ -53,7 +61,6 @@ function parseCurrentRoute() {
   const searchParams = new URLSearchParams(window.location.search || "");
   const rawHash = (window.location.hash || "").trim();
 
-  // 1) Otomat rotası: "#/otomat", "#/otomat?kod=07", "<base>/otomat"
   if (/^#\/otomat/i.test(rawHash) || /^\/otomat$/i.test(subpath)) {
     let preloadCode = searchParams.get("kod") || searchParams.get("k") || null;
     const qIdx = rawHash.indexOf("?");
@@ -64,19 +71,16 @@ function parseCurrentRoute() {
     return { view: "otomat", code: preloadCode };
   }
 
-  // 2) Depo altı kısa yol: "<base>/01" - "<base>/15" veya "<base>/101" - "<base>/999"
   const pathCodeMatch = subpath.match(/^\/(\d{1,3})$/);
   if (pathCodeMatch) {
     return { view: "mobile", code: pathCodeMatch[1] };
   }
 
-  // 3) Hash tabanlı Dem Kodu: "#/dem/07", "#/07", "#07"
   const hashDemMatch = rawHash.match(/^#\/?(?:dem\/)?(\d{1,3})$/i);
   if (hashDemMatch) {
     return { view: "mobile", code: hashDemMatch[1] };
   }
 
-  // 4) Sorgu parametresi: "?k=07" veya "?kod=07"
   const queryCode = searchParams.get("k") || searchParams.get("kod");
   if (queryCode && /^\d{1,3}$/.test(queryCode.trim())) {
     return { view: "mobile", code: queryCode.trim() };
@@ -89,6 +93,19 @@ const appApi = {
   basePath: BASE_PATH,
   isEveningMode() {
     return eveningActive;
+  },
+  setChromeState({ heroBleed = false, activeTab = "kapilar", showBottomNav = true } = {}) {
+    if (siteShell) {
+      siteShell.setAttribute("data-hero-bleed", heroBleed ? "true" : "false");
+    }
+    if (bottomNav) {
+      bottomNav.classList.toggle("is-hidden", !showBottomNav);
+      bottomNav.querySelectorAll("[data-bnav]").forEach((btn) => {
+        const isCurrent = btn.getAttribute("data-bnav") === activeTab;
+        if (isCurrent) btn.setAttribute("aria-current", "page");
+        else btn.removeAttribute("aria-current");
+      });
+    }
   },
   syncHashForItem(code) {
     if (!code) return;
@@ -116,11 +133,11 @@ function dispatchRoute() {
 
   if (btnRouteSwitch) {
     if (route.view === "otomat") {
-      btnRouteSwitch.textContent = "Mobil QR Deneyimi";
+      btnRouteSwitch.textContent = "Vitrin";
       btnRouteSwitch.setAttribute("href", "./");
       btnRouteSwitch.setAttribute("data-target", "home");
     } else {
-      btnRouteSwitch.textContent = "Otomat Ekranı";
+      btnRouteSwitch.textContent = "Otomat";
       btnRouteSwitch.setAttribute("href", "#/otomat");
       btnRouteSwitch.setAttribute("data-target", "otomat");
     }
@@ -129,6 +146,7 @@ function dispatchRoute() {
   if (route.view === "otomat") {
     if (currentViewName === "mobile") mobileCtrl.unmount();
     currentViewName = "otomat";
+    appApi.setChromeState({ heroBleed: false, showBottomNav: false });
     otomatCtrl.mount(route.code);
   } else {
     if (currentViewName === "otomat") otomatCtrl.unmount();
@@ -140,9 +158,27 @@ function dispatchRoute() {
 if (btnEveningToggle) {
   btnEveningToggle.addEventListener("click", () => {
     eveningActive = !eveningActive;
+    try {
+      sessionStorage.setItem(THEME_SESSION_KEY, eveningActive ? "evening" : "day");
+    } catch {
+      // ignore
+    }
     applyThemeToDOM();
     if (currentViewName === "otomat") otomatCtrl.onThemeChanged();
     else mobileCtrl.onThemeChanged();
+  });
+}
+
+if (bottomNav) {
+  bottomNav.querySelectorAll("[data-bnav]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const targetTab = btn.getAttribute("data-bnav");
+      if (currentViewName !== "mobile") {
+        history.pushState(null, "", BASE_PATH);
+        dispatchRoute();
+      }
+      mobileCtrl.switchTab(targetTab);
+    });
   });
 }
 
@@ -152,7 +188,11 @@ document.querySelectorAll("[data-nav]").forEach((link) => {
     const navType = link.getAttribute("data-nav");
     if (navType === "home") {
       history.pushState(null, "", BASE_PATH);
-      dispatchRoute();
+      if (currentViewName === "mobile") {
+        mobileCtrl.resetToHomeVitrin();
+      } else {
+        dispatchRoute();
+      }
     } else if (navType === "route-switch") {
       const target = link.getAttribute("data-target");
       if (target === "home") {
