@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGORA Demlik Nokta · Otomat Ekranı</title>
+  <link rel="icon" type="image/svg+xml" href="../favicon.svg">
+  <meta http-equiv="refresh" content="0; url=../#/otomat">
+  <script>
+    (function () {
+      var p = window.location.pathname.replace(/\/otomat\/?(?:index\.html)?$/i, "/");
+      if (!p.endsWith("/")) p += "/";
+      window.location.replace(p + "#/otomat" + (window.location.search || ""));
+    })();
+  </script>
+</head>
+<body style="background:#1F1B18;color:#F6F2EA;font-family:sans-serif;padding:1.5rem;">
+  <a href="../#/otomat" style="color:#D97752;">AGORA Demlik Nokta ekranına yönlendiriliyor...</a>
+</body>
+</html>

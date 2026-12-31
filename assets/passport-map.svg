@@ -1,0 +1,180 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" role="img" aria-label="AGORA Demlik 18 Ülke Dünya Çay Pasaportu Haritası">
+  <style>
+    .map-bg { fill: #F6F2EA; }
+    .map-border { fill: none; stroke: #D5CBB8; stroke-width: 1; }
+    .map-grid { stroke: #DFD6C5; stroke-width: 0.75; stroke-dasharray: 3 4; fill: none; }
+    .map-equator { stroke: #D5CBB8; stroke-width: 0.9; stroke-dasharray: 6 4; fill: none; }
+    .land { fill: #E6DEC8; stroke: #CBBFA8; stroke-width: 1; stroke-linejoin: round; }
+    .route-arc { fill: none; stroke: #A64A29; stroke-width: 0.9; stroke-dasharray: 2 3; opacity: 0.45; }
+    .pin-dot { fill: #2E473B; stroke: #F6F2EA; stroke-width: 1.2; }
+    .pin-leader { stroke: #8B7E6A; stroke-width: 0.8; fill: none; }
+    .stamp-box { fill: #EDE6D8; stroke: #2E473B; stroke-width: 1; rx: 2; }
+    .stamp-code { font-family: 'JetBrains Mono', monospace; font-size: 9.5px; font-weight: 600; fill: #1F1B18; text-anchor: middle; dominant-baseline: central; }
+    .map-caption { font-family: 'JetBrains Mono', monospace; font-size: 9px; fill: #6E6358; letter-spacing: 0.08em; }
+  </style>
+
+  <rect width="760" height="360" class="map-bg"/>
+  <rect x="0.5" y="0.5" width="759" height="359" class="map-border"/>
+
+  <!-- Enlem ve Çay Kuşağı Rehber Çizgileri -->
+  <line x1="20" y1="115" x2="740" y2="115" class="map-grid"/>
+  <line x1="20" y1="185" x2="740" y2="185" class="map-equator"/>
+  <line x1="20" y1="255" x2="740" y2="255" class="map-grid"/>
+  <line x1="230" y1="20" x2="230" y2="335" class="map-grid"/>
+  <line x1="410" y1="20" x2="410" y2="335" class="map-grid"/>
+  <line x1="590" y1="20" x2="590" y2="335" class="map-grid"/>
+
+  <!-- Yalın Editoryal Kıta Silüetleri -->
+  <g id="continents">
+    <!-- Kuzey Amerika -->
+    <path class="land" d="M58,52 L145,46 L186,68 L178,108 L150,132 L134,162 L116,158 L98,128 L72,96 Z"/>
+    <!-- Güney Amerika -->
+    <path class="land" d="M148,172 L192,182 L224,214 L216,262 L188,318 L168,324 L156,274 L142,216 Z"/>
+    <!-- Avrupa -->
+    <path class="land" d="M312,56 L382,48 L416,66 L412,102 L386,116 L364,122 L338,118 L314,104 L306,82 Z"/>
+    <!-- Afrika -->
+    <path class="land" d="M314,128 L374,126 L408,144 L428,182 L418,228 L398,284 L372,294 L354,256 L346,208 L312,186 L302,154 Z"/>
+    <!-- Asya -->
+    <path class="land" d="M416,54 L568,46 L652,68 L664,108 L632,148 L596,184 L564,192 L532,168 L504,186 L482,156 L444,154 L414,128 L402,104 Z"/>
+    <!-- Japonya ve Adalar -->
+    <path class="land" d="M664,104 L678,112 L672,134 L658,128 Z"/>
+    <path class="land" d="M578,198 L626,206 L638,222 L586,220 Z"/>
+    <!-- Avustralya -->
+    <path class="land" d="M598,244 L668,242 L682,278 L652,302 L604,292 Z"/>
+  </g>
+
+  <!-- Agora Çay İpek ve Deniz Rotaları -->
+  <path class="route-arc" d="M160,202 Q265,155 328,136 T398,120 T512,156 T670,122"/>
+
+  <!-- 18 Köken Ülke Noktası ve Damgaları -->
+  <g id="origins">
+    <!-- EC: Ekvador -->
+    <g id="origin-EC" data-country="EC">
+      <line x1="154" y1="194" x2="122" y2="194" class="pin-leader"/>
+      <circle cx="154" cy="194" r="3.6" class="pin-dot"/>
+      <rect x="100" y="185" width="22" height="17" class="stamp-box"/>
+      <text x="111" y="193.5" class="stamp-code">EC</text>
+    </g>
+    <!-- AR: Arjantin -->
+    <g id="origin-AR" data-country="AR">
+      <line x1="180" y1="278" x2="210" y2="286" class="pin-leader"/>
+      <circle cx="180" cy="278" r="3.6" class="pin-dot"/>
+      <rect x="210" y="278" width="22" height="17" class="stamp-box"/>
+      <text x="221" y="286.5" class="stamp-code">AR</text>
+    </g>
+    <!-- MA: Fas -->
+    <g id="origin-MA" data-country="MA">
+      <line x1="318" y1="132" x2="286" y2="128" class="pin-leader"/>
+      <circle cx="318" cy="132" r="3.6" class="pin-dot"/>
+      <rect x="264" y="119" width="22" height="17" class="stamp-box"/>
+      <text x="275" y="127.5" class="stamp-code">MA</text>
+    </g>
+    <!-- GR: Yunanistan -->
+    <g id="origin-GR" data-country="GR">
+      <line x1="370" y1="115" x2="348" y2="92" class="pin-leader"/>
+      <circle cx="370" cy="115" r="3.6" class="pin-dot"/>
+      <rect x="334" y="75" width="22" height="17" class="stamp-box"/>
+      <text x="345" y="83.5" class="stamp-code">GR</text>
+    </g>
+    <!-- TR: Türkiye -->
+    <g id="origin-TR" data-country="TR">
+      <line x1="394" y1="115" x2="394" y2="92" class="pin-leader"/>
+      <circle cx="394" cy="115" r="3.8" class="pin-dot"/>
+      <rect x="383" y="75" width="22" height="17" class="stamp-box"/>
+      <text x="394" y="83.5" class="stamp-code">TR</text>
+    </g>
+    <!-- EG: Mısır -->
+    <g id="origin-EG" data-country="EG">
+      <line x1="386" y1="142" x2="352" y2="148" class="pin-leader"/>
+      <circle cx="386" cy="142" r="3.6" class="pin-dot"/>
+      <rect x="330" y="140" width="22" height="17" class="stamp-box"/>
+      <text x="341" y="148.5" class="stamp-code">EG</text>
+    </g>
+    <!-- SD: Sudan -->
+    <g id="origin-SD" data-country="SD">
+      <line x1="388" y1="166" x2="354" y2="170" class="pin-leader"/>
+      <circle cx="388" cy="166" r="3.6" class="pin-dot"/>
+      <rect x="332" y="162" width="22" height="17" class="stamp-box"/>
+      <text x="343" y="170.5" class="stamp-code">SD</text>
+    </g>
+    <!-- ET: Etiyopya -->
+    <g id="origin-ET" data-country="ET">
+      <line x1="412" y1="176" x2="442" y2="172" class="pin-leader"/>
+      <circle cx="412" cy="176" r="3.6" class="pin-dot"/>
+      <rect x="442" y="163" width="22" height="17" class="stamp-box"/>
+      <text x="453" y="171.5" class="stamp-code">ET</text>
+    </g>
+    <!-- KE: Kenya -->
+    <g id="origin-KE" data-country="KE">
+      <line x1="410" y1="196" x2="442" y2="198" class="pin-leader"/>
+      <circle cx="410" cy="196" r="3.6" class="pin-dot"/>
+      <rect x="442" y="190" width="22" height="17" class="stamp-box"/>
+      <text x="453" y="198.5" class="stamp-code">KE</text>
+    </g>
+    <!-- ZA: Güney Afrika -->
+    <g id="origin-ZA" data-country="ZA">
+      <line x1="382" y1="278" x2="412" y2="284" class="pin-leader"/>
+      <circle cx="382" cy="278" r="3.6" class="pin-dot"/>
+      <rect x="412" y="276" width="22" height="17" class="stamp-box"/>
+      <text x="423" y="284.5" class="stamp-code">ZA</text>
+    </g>
+    <!-- IR: İran -->
+    <g id="origin-IR" data-country="IR">
+      <line x1="442" y1="132" x2="446" y2="104" class="pin-leader"/>
+      <circle cx="442" cy="132" r="3.6" class="pin-dot"/>
+      <rect x="435" y="87" width="22" height="17" class="stamp-box"/>
+      <text x="446" y="95.5" class="stamp-code">IR</text>
+    </g>
+    <!-- IN: Hindistan -->
+    <g id="origin-IN" data-country="IN">
+      <line x1="506" y1="154" x2="486" y2="132" class="pin-leader"/>
+      <circle cx="506" cy="154" r="3.6" class="pin-dot"/>
+      <rect x="472" y="115" width="22" height="17" class="stamp-box"/>
+      <text x="483" y="123.5" class="stamp-code">IN</text>
+    </g>
+    <!-- LK: Sri Lanka -->
+    <g id="origin-LK" data-country="LK">
+      <line x1="514" y1="186" x2="514" y2="210" class="pin-leader"/>
+      <circle cx="514" cy="186" r="3.6" class="pin-dot"/>
+      <rect x="503" y="210" width="22" height="17" class="stamp-box"/>
+      <text x="514" y="218.5" class="stamp-code">LK</text>
+    </g>
+    <!-- TH: Tayland -->
+    <g id="origin-TH" data-country="TH">
+      <line x1="566" y1="168" x2="562" y2="206" class="pin-leader"/>
+      <circle cx="566" cy="168" r="3.6" class="pin-dot"/>
+      <rect x="551" y="206" width="22" height="17" class="stamp-box"/>
+      <text x="562" y="214.5" class="stamp-code">TH</text>
+    </g>
+    <!-- CN: Çin -->
+    <g id="origin-CN" data-country="CN">
+      <line x1="582" y1="126" x2="568" y2="96" class="pin-leader"/>
+      <circle cx="582" cy="126" r="3.6" class="pin-dot"/>
+      <rect x="557" y="79" width="22" height="17" class="stamp-box"/>
+      <text x="568" y="87.5" class="stamp-code">CN</text>
+    </g>
+    <!-- TW: Tayvan -->
+    <g id="origin-TW" data-country="TW">
+      <line x1="622" y1="148" x2="652" y2="156" class="pin-leader"/>
+      <circle cx="622" cy="148" r="3.6" class="pin-dot"/>
+      <rect x="652" y="148" width="22" height="17" class="stamp-box"/>
+      <text x="663" y="156.5" class="stamp-code">TW</text>
+    </g>
+    <!-- KR: Güney Kore -->
+    <g id="origin-KR" data-country="KR">
+      <line x1="636" y1="118" x2="632" y2="88" class="pin-leader"/>
+      <circle cx="636" cy="118" r="3.6" class="pin-dot"/>
+      <rect x="621" y="71" width="22" height="17" class="stamp-box"/>
+      <text x="632" y="79.5" class="stamp-code">KR</text>
+    </g>
+    <!-- JP: Japonya -->
+    <g id="origin-JP" data-country="JP">
+      <line x1="668" y1="118" x2="698" y2="112" class="pin-leader"/>
+      <circle cx="668" cy="118" r="3.6" class="pin-dot"/>
+      <rect x="698" y="103" width="22" height="17" class="stamp-box"/>
+      <text x="709" y="111.5" class="stamp-code">JP</text>
+    </g>
+  </g>
+
+  <text x="20" y="344" class="map-caption">AGORA ÇAY PASAPORTU · 4 KITA · 18 KÖKEN ÜLKE</text>
+</svg>

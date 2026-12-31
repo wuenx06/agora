@@ -1,0 +1,1354 @@
+/* ==========================================================================
+   AGORA Demlik & Demlik Nokta - Editoryal Görsel Kimlik Sistemi
+   Kilitli Palet: config.json & 02_marka_ve_yaraticilik.md
+   ========================================================================== */
+
+:root,
+html[data-theme="day"] {
+  --bg: #F6F2EA;
+  --surface: #EDE6D8;
+  --border: #D5CBB8;
+  --text: #1F1B18;
+  --text-muted: #5C5248;
+  --cta: #A64A29;
+  --cta-text: #F6F2EA;
+  --green: #2E473B;
+  --green-soft: rgba(46, 71, 59, 0.09);
+  --green-border: rgba(46, 71, 59, 0.36);
+  --cta-soft: rgba(166, 74, 41, 0.09);
+  --cta-border: rgba(166, 74, 41, 0.38);
+  --map-land: #E3DAC6;
+  --map-land-stroke: #C6B9A0;
+  --map-grid: #DDD4C2;
+}
+
+html[data-theme="evening"] {
+  --bg: #1F1B18;
+  --surface: #2A2420;
+  --border: #3F3731;
+  --text: #F6F2EA;
+  --text-muted: #C2B8AC;
+  --cta: #D97752;
+  --cta-text: #1F1B18;
+  --green: #6F9F84;
+  --green-soft: rgba(111, 159, 132, 0.14);
+  --green-border: rgba(111, 159, 132, 0.42);
+  --cta-soft: rgba(217, 119, 82, 0.14);
+  --cta-border: rgba(217, 119, 82, 0.45);
+  --map-land: #342D28;
+  --map-land-stroke: #4D433C;
+  --map-grid: #332C27;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+  -webkit-text-size-adjust: 100%;
+  background-color: var(--bg);
+  color: var(--text);
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.5;
+  transition: background-color 180ms ease, color 180ms ease;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+:focus-visible {
+  outline: 2px solid var(--cta);
+  outline-offset: 2px;
+}
+
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, Consolas, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+.serif {
+  font-family: "Fraunces", Georgia, serif;
+  font-variation-settings: "WONK" 0;
+}
+
+/* --- Kabuk ve Üst Şerit --- */
+.site-shell {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+.topbar-inner {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 0.65rem 1rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+}
+
+.brand-mark {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.38rem;
+}
+
+.brand-word {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 700;
+  font-size: 1.18rem;
+  letter-spacing: 0.03em;
+}
+
+.brand-sub {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  color: var(--text-muted);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.mode-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.38rem 0.62rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.mode-switch[aria-pressed="true"] {
+  border-color: var(--cta);
+  background-color: var(--cta-soft);
+}
+
+.mode-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background-color: var(--border);
+}
+
+.mode-switch[aria-pressed="true"] .mode-dot {
+  background-color: var(--cta);
+}
+
+.route-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.38rem 0.65rem;
+  background-color: var(--cta);
+  color: var(--cta-text);
+  border: 1px solid var(--cta);
+  border-radius: 3px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.app-main {
+  flex: 1;
+  width: 100%;
+}
+
+.site-footer {
+  border-top: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.footer-inner {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 1.1rem 1rem 1.5rem;
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.footer-pillars {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 0.25rem;
+}
+
+/* ==========================================================================
+   MOBİL QR DENEYİMİ ("/") - EDİTORYAL TADIM FİŞİ MİMARİSİ
+   ========================================================================== */
+
+.mobile-container {
+  max-width: 660px;
+  margin: 0 auto;
+  padding: 1.15rem 1rem 2.4rem;
+}
+
+.hero-block {
+  padding-bottom: 1.05rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-eyebrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.71rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+  margin: 0 0 0.45rem;
+}
+
+.hero-title {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: clamp(1.55rem, 5.2vw, 2.15rem);
+  line-height: 1.16;
+  margin: 0 0 0.5rem;
+  letter-spacing: -0.01em;
+}
+
+.hero-lead {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  max-width: 56ch;
+}
+
+/* Saat 16.00 Bilgi Bandı */
+.evening-banner {
+  margin-top: 0.85rem;
+  padding: 0.62rem 0.75rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cta);
+  border-radius: 3px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.45rem;
+  font-size: 0.81rem;
+}
+
+.evening-banner-link {
+  background: none;
+  border: none;
+  padding: 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  font-weight: 600;
+  color: var(--cta);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Birincil Gezinme Sekmeleri (Ruh Hali Kapıları / Kendi Demini Kur / Kütüphane / Kod Gir) */
+.nav-tabs {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 1.1rem;
+}
+
+.nav-tab {
+  background: none;
+  border: none;
+  border-bottom: 2px solid transparent;
+  padding: 0.72rem 0.25rem;
+  font-size: 0.79rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-align: center;
+}
+
+.nav-tab[aria-selected="true"] {
+  color: var(--text);
+  border-bottom-color: var(--cta);
+}
+
+/* 2x2 Ruh Hali Kapıları (Cetvel Izgarası - Sıfır Gölge) */
+.section-heading-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.6rem;
+}
+
+.section-heading {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  margin: 0;
+}
+
+.section-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.72rem;
+  color: var(--text-muted);
+}
+
+.gates-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.55rem;
+  margin-bottom: 1.15rem;
+}
+
+.gate-tile {
+  text-align: left;
+  padding: 0.78rem 0.82rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 0.22rem;
+  transition: border-color 140ms ease, background-color 140ms ease, opacity 140ms ease;
+}
+
+.gate-tile[aria-pressed="true"] {
+  border-color: var(--cta);
+  background-color: var(--cta-soft);
+}
+
+.gate-tile.is-dimmed {
+  opacity: 0.52;
+}
+
+.gate-tile.is-highlighted {
+  border-color: var(--green-border);
+}
+
+.gate-tile[aria-pressed="true"].is-highlighted {
+  border-color: var(--cta);
+}
+
+.gate-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+.gate-ton-c {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text-muted);
+}
+
+.gate-tile[aria-pressed="true"] .gate-ton-c {
+  color: var(--cta);
+}
+
+.gate-count {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  color: var(--text-muted);
+}
+
+.gate-ton-a {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.02rem;
+  font-weight: 600;
+  line-height: 1.22;
+}
+
+.gate-status-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.65rem;
+  color: var(--green);
+  margin-top: 0.1rem;
+}
+
+/* Filtre Çipleri */
+.filter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  margin-bottom: 0.9rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.filter-chip {
+  padding: 0.3rem 0.56rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  font-size: 0.74rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.filter-chip[aria-pressed="true"] {
+  background-color: var(--cta);
+  color: var(--cta-text);
+  border-color: var(--cta);
+  font-weight: 600;
+}
+
+.filter-chip.green-chip[aria-pressed="true"] {
+  background-color: var(--green-soft);
+  color: var(--green);
+  border-color: var(--green);
+}
+
+/* Editoryal Harman Menü Satırları (Kutulu SaaS Kart Yığını Yerine) */
+.blend-ledger {
+  border-top: 1px solid var(--border);
+}
+
+.blend-row {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--border);
+  padding: 0.85rem 0.25rem;
+  display: grid;
+  grid-template-columns: 2.5rem 1fr auto;
+  align-items: start;
+  gap: 0.65rem;
+  cursor: pointer;
+}
+
+.blend-row:hover {
+  background-color: var(--surface);
+  padding-left: 0.5rem;
+  padding-right: 0.5rem;
+}
+
+.blend-row-num {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--cta);
+  padding-top: 0.1rem;
+}
+
+.blend-row-main {
+  min-width: 0;
+}
+
+.blend-row-mood {
+  font-size: 0.76rem;
+  color: var(--text-muted);
+  margin-bottom: 0.12rem;
+}
+
+.blend-row-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.12rem;
+  font-weight: 600;
+  line-height: 1.2;
+  margin-bottom: 0.24rem;
+}
+
+.blend-row-summary {
+  font-size: 0.81rem;
+  color: var(--text-muted);
+  line-height: 1.42;
+  margin: 0 0 0.38rem;
+}
+
+.blend-row-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+
+.tag-inline {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  padding: 0.12rem 0.38rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  border-radius: 2px;
+}
+
+.tag-green {
+  color: var(--green);
+  border-color: var(--green-border);
+  background-color: var(--green-soft);
+}
+
+.blend-row-right {
+  text-align: right;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+}
+
+.code-chip {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.73rem;
+  font-weight: 600;
+  padding: 0.18rem 0.44rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  white-space: nowrap;
+}
+
+.temp-chip {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  white-space: nowrap;
+}
+
+/* ==========================================================================
+   DEM KARTI DETAY FİŞİ (Fiziksel-Dijital Köprü Çıktısı)
+   ========================================================================== */
+
+.dem-ticket {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 1.05rem;
+  margin-top: 0.35rem;
+}
+
+.ticket-back-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.link-btn {
+  background: none;
+  border: none;
+  padding: 0.2rem 0;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 0.75rem;
+  padding-bottom: 0.85rem;
+  border-bottom: 1px dashed var(--border);
+}
+
+.ticket-story-title {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.71rem;
+  letter-spacing: 0.07em;
+  color: var(--text-muted);
+  margin-bottom: 0.2rem;
+}
+
+.ticket-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  line-height: 1.12;
+  margin: 0 0 0.28rem;
+}
+
+.ticket-mood {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  margin: 0;
+}
+
+/* Fiziksel Otomatta Tuşlanacak Kod Kutusu */
+.machine-key-box {
+  min-width: 5.4rem;
+  text-align: center;
+  padding: 0.45rem 0.6rem;
+  background-color: var(--bg);
+  border: 1px solid var(--cta);
+  border-radius: 3px;
+}
+
+.machine-key-caption {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.61rem;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.machine-key-digits {
+  display: block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.55rem;
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--cta);
+}
+
+.ticket-chips-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding: 0.75rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.local-only-banner {
+  margin-top: 0.7rem;
+  padding: 0.6rem 0.72rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--cta);
+  font-size: 0.8rem;
+}
+
+/* Bileşenler ve 5 Kademeli Editoryal Tadım Cetveli */
+.ticket-grid-2 {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.9rem;
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--border);
+}
+
+@media (min-width: 540px) {
+  .ticket-grid-2 {
+    grid-template-columns: 1.05fr 0.95fr;
+  }
+}
+
+.sub-label {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin: 0 0 0.45rem;
+}
+
+.ingredient-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.ingredient-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  font-size: 0.84rem;
+  padding-bottom: 0.28rem;
+  border-bottom: 1px dotted var(--border);
+}
+
+.ingredient-pct {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size: 0.78rem;
+  color: var(--cta);
+}
+
+.taste-scale-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.38rem;
+}
+
+.taste-scale-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.8rem;
+}
+
+.scale-pips {
+  display: inline-flex;
+  gap: 0.24rem;
+  align-items: center;
+}
+
+.scale-pip {
+  width: 12px;
+  height: 5px;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+}
+
+.scale-pip.filled {
+  background-color: var(--cta);
+  border-color: var(--cta);
+}
+
+/* Mor Yuzu Renk Dönüşümü Önizleyicisi */
+.color-shift-panel {
+  margin: 0.8rem 0 0;
+  padding: 0.72rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.color-swatch-cup {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  border: 1px solid var(--border);
+  background-color: #5B3E7A;
+  transition: background-color 550ms ease;
+}
+
+.color-swatch-cup.is-ruby {
+  background-color: #C82E63;
+}
+
+/* Canlı Demleme Sayacı (Peak-End) */
+.brew-timer-box {
+  margin-top: 0.85rem;
+  padding: 0.85rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.timer-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.timer-clock {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.45rem;
+  font-weight: 600;
+}
+
+.timer-track {
+  width: 100%;
+  height: 4px;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  margin-bottom: 0.6rem;
+}
+
+.timer-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--cta);
+  transition: width 150ms linear;
+}
+
+.timer-story {
+  font-size: 0.84rem;
+  line-height: 1.48;
+  margin: 0 0 0.65rem;
+}
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.btn-primary {
+  padding: 0.55rem 0.9rem;
+  background-color: var(--cta);
+  color: var(--cta-text);
+  border: 1px solid var(--cta);
+  border-radius: 3px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-secondary {
+  padding: 0.55rem 0.85rem;
+  background-color: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Dünya Haritam Pasaport Bölümü */
+.passport-section {
+  margin-top: 0.95rem;
+  padding: 0.85rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+}
+
+.passport-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.4rem;
+  margin-bottom: 0.55rem;
+}
+
+.passport-svg-wrap {
+  width: 100%;
+  border: 1px solid var(--border);
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+.passport-svg-wrap svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.passport-stamps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.55rem;
+}
+
+.country-stamp {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.68rem;
+  padding: 0.16rem 0.4rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  color: var(--text-muted);
+  border-radius: 2px;
+  cursor: pointer;
+}
+
+.country-stamp.is-discovered {
+  border-color: var(--green-border);
+  background-color: var(--green-soft);
+  color: var(--green);
+  font-weight: 600;
+}
+
+.country-stamp.is-current {
+  border-color: var(--cta);
+  background-color: var(--cta);
+  color: var(--cta-text);
+  font-weight: 600;
+}
+
+.country-drawer {
+  margin-top: 0.55rem;
+  padding: 0.55rem 0.65rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.79rem;
+}
+
+/* Bilimsel Not ve Güvenlik Kutusu */
+.science-notes {
+  margin-top: 0.85rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-size: 0.8rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.caution-box {
+  padding: 0.55rem 0.68rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   KENDİ DEMİNİ KUR & ÇAY KÜTÜPHANESİ & KOD GİRİŞİ
+   ========================================================================== */
+
+.builder-panel,
+.code-lookup-panel {
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  padding: 0.95rem;
+  margin-bottom: 1rem;
+}
+
+.tea-picker-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.42rem;
+  max-height: 360px;
+  overflow-y: auto;
+  padding-right: 0.2rem;
+  margin: 0.65rem 0;
+}
+
+@media (min-width: 520px) {
+  .tea-picker-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.tea-pick-item {
+  text-align: left;
+  padding: 0.55rem 0.65rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.tea-pick-item[aria-pressed="true"] {
+  border-color: var(--cta);
+  background-color: var(--cta-soft);
+}
+
+.tea-pick-item.is-recommended {
+  border-color: var(--green-border);
+}
+
+.tea-pick-item[aria-pressed="true"].is-recommended {
+  border-color: var(--cta);
+}
+
+.tea-pick-name {
+  font-size: 0.82rem;
+  font-weight: 600;
+  display: block;
+}
+
+.tea-pick-meta {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  color: var(--text-muted);
+}
+
+.rec-badge {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.63rem;
+  color: var(--green);
+  padding: 0.1rem 0.3rem;
+  border: 1px solid var(--green-border);
+  background-color: var(--green-soft);
+  white-space: nowrap;
+}
+
+.text-input {
+  width: 100%;
+  padding: 0.52rem 0.68rem;
+  background-color: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 0.86rem;
+}
+
+.ratio-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+  margin: 0.65rem 0;
+}
+
+.ratio-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.4rem;
+  align-items: center;
+  font-size: 0.8rem;
+}
+
+.empty-state {
+  padding: 1.25rem 0.85rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+/* ==========================================================================
+   OTOMAT EKRANI ("#/otomat") - FİZİKSEL 26,4 x 54,8 mm & 0-9 TUŞ TAKIMI İKİZİ
+   ========================================================================== */
+
+.otomat-stage {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 1rem 1rem 2rem;
+}
+
+.otomat-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.otomat-chassis {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  align-items: start;
+  justify-items: center;
+}
+
+@media (min-width: 720px) {
+  .otomat-chassis {
+    grid-template-columns: auto 290px;
+    justify-content: center;
+    gap: 1.75rem;
+  }
+}
+
+.otomat-chassis.is-print-only {
+  grid-template-columns: 1fr;
+}
+
+.otomat-chassis.is-print-only .otomat-side-console {
+  display: none;
+}
+
+/* Fiziksel 02_cerceve_kiremit + 03a_on_panel_siyah çerçeve referansı */
+.bezel-frame {
+  padding: 12px;
+  background-color: #A64A29;
+  border-radius: 10px;
+  border: 1px solid #88391D;
+}
+
+.panel-03a {
+  padding: 10px;
+  background-color: #1F1B18;
+  border-radius: 5px;
+}
+
+/* Tam 26,4 x 54,8 mm (264 : 548) Dikey Ekran Yuvası */
+.machine-screen {
+  width: min(268px, 76vw);
+  aspect-ratio: 264 / 548;
+  background-color: var(--bg);
+  color: var(--text);
+  border: 1px solid var(--border);
+  border-radius: 2px;
+  padding: 0.82rem 0.78rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  overflow: hidden;
+  position: relative;
+}
+
+.ms-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-bottom: 0.48rem;
+  border-bottom: 1px solid var(--border);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  letter-spacing: 0.06em;
+}
+
+.ms-status-pill {
+  padding: 0.1rem 0.34rem;
+  border: 1px solid var(--border);
+  background-color: var(--surface);
+  font-size: 0.62rem;
+}
+
+.ms-body {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.68rem;
+  padding: 0.55rem 0;
+}
+
+.ms-code-readout {
+  padding: 0.65rem 0.55rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  text-align: center;
+}
+
+.ms-code-digits {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 2.05rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  line-height: 1.1;
+  color: var(--cta);
+}
+
+.ms-code-hint {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.66rem;
+  color: var(--text-muted);
+  margin-top: 0.28rem;
+}
+
+.ms-wait-bar {
+  height: 3px;
+  background-color: var(--border);
+  margin-top: 0.42rem;
+  overflow: hidden;
+}
+
+.ms-wait-fill {
+  height: 100%;
+  background-color: var(--cta);
+  width: 100%;
+  transform-origin: left center;
+}
+
+@keyframes shrinkWait {
+  from { transform: scaleX(1); }
+  to { transform: scaleX(0); }
+}
+
+.ms-vitrin-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.36rem;
+}
+
+.ms-vitrin-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.44rem 0.5rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: 1.9rem 1fr auto;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.ms-vitrin-code {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 600;
+  font-size: 0.84rem;
+  color: var(--cta);
+}
+
+.ms-vitrin-name {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 600;
+  font-size: 0.88rem;
+  line-height: 1.15;
+}
+
+.ms-vitrin-gate {
+  display: block;
+  font-size: 0.65rem;
+  color: var(--text-muted);
+}
+
+.ms-vitrin-temp {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.64rem;
+  color: var(--text-muted);
+}
+
+.ms-brew-temp-big {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.9rem;
+  font-weight: 600;
+  color: var(--cta);
+  line-height: 1.05;
+}
+
+.ms-step-box {
+  padding: 0.52rem 0.58rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  font-size: 0.74rem;
+  line-height: 1.38;
+}
+
+.ms-error-box {
+  padding: 0.72rem 0.62rem;
+  background-color: var(--surface);
+  border: 1px solid var(--cta);
+  text-align: center;
+}
+
+.ms-foot {
+  padding-top: 0.48rem;
+  border-top: 1px solid var(--border);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.63rem;
+  color: var(--text-muted);
+  display: flex;
+  justify-content: space-between;
+  gap: 0.35rem;
+}
+
+/* Fiziksel 04_tus_takimi_krem Dijital İkizi (1-2-3 / 4-5-6 / 7-8-9 / 0) */
+.otomat-side-console {
+  width: 100%;
+  max-width: 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.keypad-04-plate {
+  background-color: #1F1B18;
+  padding: 12px;
+  border-radius: 5px;
+  border: 1px solid #3F3731;
+}
+
+.keypad-04-inner {
+  background-color: #F6F2EA;
+  padding: 14px 12px;
+  border-radius: 2px;
+  border: 1px solid #D5CBB8;
+}
+
+.keypad-caption {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.67rem;
+  color: #5C5248;
+  text-align: center;
+  margin-bottom: 0.6rem;
+}
+
+.keypad-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 9px;
+}
+
+.key-btn {
+  aspect-ratio: 1 / 1;
+  background-color: #F6F2EA;
+  color: #1F1B18;
+  border: 1px solid #C5B9A3;
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 1.25rem;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  user-select: none;
+}
+
+.key-btn:active,
+.key-btn.is-pressed {
+  background-color: #EDE6D8;
+  border-color: #A64A29;
+  color: #A64A29;
+  transform: translateY(1px);
+}
+
+.key-btn.key-zero {
+  grid-column: 2;
+}
+
+.qr-slot-mock {
+  margin-top: 10px;
+  padding: 0.5rem 0.6rem;
+  background-color: #F6F2EA;
+  color: #1F1B18;
+  border: 1px solid #D5CBB8;
+  border-left: 4px solid #A64A29;
+  border-radius: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.69rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.console-shortcuts {
+  padding: 0.7rem;
+  background-color: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 3px;
+  font-size: 0.75rem;
+}
+
+.preset-jump-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.32rem;
+  margin-top: 0.45rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

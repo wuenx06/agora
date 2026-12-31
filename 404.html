@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AGORA Demlik · Yönlendiriliyor</title>
+  <link rel="icon" href="data:,">
+  <script>
+    (function () {
+      var path = window.location.pathname || "/";
+      var search = window.location.search || "";
+      var mCode = path.match(/^(.*?)\/(?:dem\/)?(\d{1,3})\/?$/i);
+      if (mCode) {
+        var base = (mCode[1] || "") + "/";
+        var raw = mCode[2];
+        var norm = raw.length <= 2 ? raw.padStart(2, "0") : raw;
+        window.location.replace(base + search + "#/dem/" + norm);
+        return;
+      }
+      var mOtomat = path.match(/^(.*?)\/otomat\/?$/i);
+      if (mOtomat) {
+        var baseOt = (mOtomat[1] || "") + "/";
+        window.location.replace(baseOt + "#/otomat" + search);
+        return;
+      }
+      var segs = path.split("/").filter(Boolean);
+      var repoBase = segs.length > 0 ? "/" + segs[0] + "/" : "/";
+      window.location.replace(repoBase + search + "#/");
+    })();
+  </script>
+</head>
+<body style="background:#F6F2EA;color:#1F1B18;font-family:sans-serif;padding:1.5rem;">
+  AGORA Demlik sayfasına yönlendiriliyor...
+</body>
+</html>

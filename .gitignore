@@ -1,0 +1,15 @@
+# Vercel yapilandirmalari (GitHub Pages deposuna dahil edilmez)
+vercel.json
+.vercelignore
+
+# Yardimci betikler ve test dosyalari
+*.py
+*.pyc
+*.mjs
+__pycache__/
+
+# Sistem dosyalari
+.DS_Store
+Thumbs.db
+Desktop.ini
+node_modules/
